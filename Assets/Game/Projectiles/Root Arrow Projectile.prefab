@@ -210,6 +210,10 @@ MonoBehaviour:
   speed: 20
   isHoming: 0
   hitEffect: {fileID: 1683124602608125839, guid: 12f9d6146e9764b4e90eff4748debf2d, type: 3}
+  maxLifeTime: 10
+  lifeAfterImpact: 2
+  destroyOnHit:
+  - {fileID: 5590892997269532542}
 --- !u!65 &9070809820585232770
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -291,5 +295,10 @@ PrefabInstance:
 --- !u!4 &5585539383688228916 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4750687242688692, guid: c7f49c6920d49ba468b083941d79f2c0, type: 3}
+  m_PrefabInstance: {fileID: 5589867363957401728}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &5590892997269532542 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1659504181823486, guid: c7f49c6920d49ba468b083941d79f2c0, type: 3}
   m_PrefabInstance: {fileID: 5589867363957401728}
   m_PrefabAsset: {fileID: 0}

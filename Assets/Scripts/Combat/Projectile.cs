@@ -3,59 +3,73 @@ using RPG.Control;
 using RPG.Core;
 using UnityEngine;
 
-public class Projectile : MonoBehaviour
+namespace RPG.Combat
 {
-    [SerializeField] float speed = 1f;
-    [SerializeField] bool isHoming = false;
-    [SerializeField] GameObject hitEffect = null;
-
-    Health target = null;
-    float damage = 0;
-
-    private void Start()
+    public class Projectile : MonoBehaviour
     {
-        transform.LookAt(GetAimLocation());
-    }
+        [SerializeField] float speed = 1f;
+        [SerializeField] bool isHoming = false;
+        [SerializeField] GameObject hitEffect = null;
+        [SerializeField] float maxLifeTime = 10f;
+        [SerializeField] float lifeAfterImpact = 2f;
+        [SerializeField] GameObject[] destroyOnHit = null;
 
-    void Update()
-    {
-        if (target == null) { return; }
+        Health target = null;
+        float damage = 0;
 
-        if (isHoming && !target.IsDead)
+        private void Start()
         {
             transform.LookAt(GetAimLocation());
         }
 
-        transform.Translate(Vector3.forward * speed * Time.deltaTime);
-    }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        Health targetHealth = other.GetComponent<Health>();
-        if (targetHealth != target) { return; }
-        if (targetHealth.IsDead) { return; }
-
-        target.TakeDamage(damage);
-
-        if (hitEffect != null)
+        void Update()
         {
-            Instantiate(hitEffect, GetAimLocation(), transform.rotation);
+            if (target == null) { return; }
+
+            if (isHoming && !target.IsDead)
+            {
+                transform.LookAt(GetAimLocation());
+            }
+
+            transform.Translate(Vector3.forward * speed * Time.deltaTime);
         }
 
-        Destroy(gameObject);
-    }
+        private void OnTriggerEnter(Collider other)
+        {
+            Health targetHealth = other.GetComponent<Health>();
+            if (targetHealth != target) { return; }
+            if (targetHealth.IsDead) { return; }
 
-    public void SetTarget(Health target, float damage)
-    {
-        this.target = target;
-        this.damage = damage;
-    }
+            target.TakeDamage(damage);
+            speed = 0;
 
-    private Vector3 GetAimLocation()
-    {
-        CapsuleCollider targetCapsule = target.GetComponent<CapsuleCollider>();
-        if (targetCapsule == null) { return target.transform.position; }
+            if (hitEffect != null)
+            {
+                Instantiate(hitEffect, GetAimLocation(), transform.rotation);
+            }
 
-        return target.transform.position + Vector3.up * targetCapsule.height / 2;
+            foreach (var toDestroy in destroyOnHit)
+            {
+                Destroy(toDestroy);
+            }
+
+            Destroy(gameObject, lifeAfterImpact);
+        }
+
+        public void SetTarget(Health target, float damage)
+        {
+            this.target = target;
+            this.damage = damage;
+
+            Destroy(gameObject, maxLifeTime);
+        }
+
+        private Vector3 GetAimLocation()
+        {
+            CapsuleCollider targetCapsule = target.GetComponent<CapsuleCollider>();
+            if (targetCapsule == null) { return target.transform.position; }
+
+            return target.transform.position + Vector3.up * targetCapsule.height / 2;
+        }
     }
 }
