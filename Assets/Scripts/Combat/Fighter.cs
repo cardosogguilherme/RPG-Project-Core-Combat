@@ -11,6 +11,7 @@ namespace RPG.Combat
         [SerializeField] Transform rightHandTransform = null;
         [SerializeField] Transform leftHandTransform = null;
         [SerializeField] Weapon defaultWeapon = null;
+        [SerializeField] string defaultName = "Unarmed";
 
         Health target;
         float timeSinceLastAttack = Mathf.Infinity;
