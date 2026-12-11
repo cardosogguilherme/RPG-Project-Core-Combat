@@ -1,17 +1,19 @@
 using System;
+using Mono.Cecil;
+using Newtonsoft.Json.Linq;
 using RPG.Core;
 using RPG.Movement;
+using RPG.Saving;
 using UnityEngine;
 
 namespace RPG.Combat
 {
-    public class Fighter : MonoBehaviour, IAction
+    public class Fighter : MonoBehaviour, IAction, ISaveable
     {
         [SerializeField] float timeBetweenAttacks = 1f;
         [SerializeField] Transform rightHandTransform = null;
         [SerializeField] Transform leftHandTransform = null;
         [SerializeField] Weapon defaultWeapon = null;
-        [SerializeField] string defaultName = "Unarmed";
 
         Health target;
         float timeSinceLastAttack = Mathf.Infinity;
@@ -44,6 +46,7 @@ namespace RPG.Combat
 
         private void Start()
         {
+            if (currentWeapon != null) return;
             EquipWeapon(defaultWeapon);
         }
 
@@ -119,5 +122,18 @@ namespace RPG.Combat
             return target != null && !target.IsDead;
         }
 
+        public JToken CaptureAsJToken()
+        {
+            return JToken.FromObject(currentWeapon?.name ?? defaultWeapon.name);
+        }
+
+        public void RestoreFromJToken(JToken state)
+        {
+            Debug.Log($"called RestoreFromJToken with {state}");
+            var weaponName = state.ToObject<string>();
+
+            var weapon = Resources.Load<Weapon>(weaponName);
+            EquipWeapon(weapon);
+        }
     }
 }
