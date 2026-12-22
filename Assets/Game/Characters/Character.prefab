@@ -267,6 +267,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RPG.Stats.BaseStats
   startingLevel: 1
   characterClass: 1
+  progression: {fileID: 11400000, guid: 1859c937e55581242aac8137fee16384, type: 2}
 --- !u!1001 &5356442129452593155
 PrefabInstance:
   m_ObjectHideFlags: 0
