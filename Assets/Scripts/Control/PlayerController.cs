@@ -1,9 +1,7 @@
 using UnityEngine;
-using System;
 using RPG.Movement;
-using Mono.Cecil.Cil;
 using RPG.Combat;
-using RPG.Core;
+using RPG.Attributes;
 
 namespace RPG.Control
 {

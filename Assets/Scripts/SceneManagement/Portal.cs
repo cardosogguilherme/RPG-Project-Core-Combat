@@ -1,6 +1,5 @@
 namespace RPG.SceneManagement
 {
-    using System;
     using System.Collections;
     using UnityEngine;
     using UnityEngine.AI;
