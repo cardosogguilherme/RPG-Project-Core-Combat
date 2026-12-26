@@ -45,6 +45,11 @@ namespace RPG.Attributes
             print($"Health is now {healthPoints}");
         }
 
+        public float GetPercentage()
+        {
+            return 100 * (healthPoints / GetComponent<BaseStats>().GetHealth());
+        }
+
         private void Die()
         {
             if (isDead) return;

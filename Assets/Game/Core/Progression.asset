@@ -23,11 +23,11 @@ MonoBehaviour:
     damage: []
   - characterClass: 1
     health:
-    - 0
-    - 0
-    - 0
-    - 0
-    - 0
+    - 40
+    - 80
+    - 160
+    - 360
+    - 500
     damage: []
   - characterClass: 2
     health:

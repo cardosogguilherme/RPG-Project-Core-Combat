@@ -131,7 +131,7 @@ namespace RPG.Combat
             Debug.Log($"called RestoreFromJToken with {state}");
             var weaponName = state.ToObject<string>();
 
-            var weapon = Resources.Load<Weapon>(weaponName);
+            var weapon = UnityEngine.Resources.Load<Weapon>(weaponName);
             EquipWeapon(weapon);
         }
     }
