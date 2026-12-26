@@ -29,9 +29,9 @@ MonoBehaviour:
     - 360
     - 500
     damage: []
-  - characterClass: 2
+  - characterClass: 3
     health:
-    - 0
+    - 30
     - 0
     - 0
     - 0

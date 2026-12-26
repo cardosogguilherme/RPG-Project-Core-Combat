@@ -5,7 +5,7 @@ namespace RPG.Resources
     using TMPro;
     using UnityEngine;
 
-    public class HealthDisplay : MonoBehaviour
+    public class EnemyHealthDisplay : MonoBehaviour
     {
         Health health;
 
