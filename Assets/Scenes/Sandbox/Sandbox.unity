@@ -6006,6 +6006,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1667257885}
     - target: {fileID: 3940734702532581423, guid: ac64f955f3d45934d82aa9ff17b5916f, type: 3}
+      propertyPath: progression
+      value: 
+      objectReference: {fileID: 11400000, guid: 1859c937e55581242aac8137fee16384, type: 2}
+    - target: {fileID: 3940734702532581423, guid: ac64f955f3d45934d82aa9ff17b5916f, type: 3}
       propertyPath: startingLevel
       value: 5
       objectReference: {fileID: 0}

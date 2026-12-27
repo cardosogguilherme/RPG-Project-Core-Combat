@@ -1,5 +1,7 @@
+using System;
 using Newtonsoft.Json.Linq;
 using RPG.Core;
+using RPG.Resources;
 using RPG.Saving;
 using RPG.Stats;
 using UnityEngine;
@@ -10,10 +12,12 @@ namespace RPG.Attributes
     {
         [SerializeField] float healthPoints = 100f;
         bool isDead = false;
+        float experience = 0f;
 
         private void Start()
         {
             healthPoints = GetComponent<BaseStats>().GetHealth();
+            experience = GetComponent<BaseStats>().GetExperienceReward();
         }
 
         public bool IsDead
@@ -35,14 +39,23 @@ namespace RPG.Attributes
             }
         }
 
-        public void TakeDamage(float damage)
+        public void TakeDamage(GameObject instigator, float damage)
         {
             healthPoints = Mathf.Max(healthPoints - damage, 0);
             if (healthPoints == 0)
             {
                 Die();
+                AwardExperience(instigator);
             }
             print($"Health is now {healthPoints}");
+        }
+
+        private void AwardExperience(GameObject instigator)
+        {
+            var experienceComponent = instigator.GetComponent<Experience>();
+            Debug.Log($"experienceComponent is != null = {experienceComponent != null}");
+            Debug.Log($"award exp is {experience}");
+            experienceComponent?.GainExperience(experience);
         }
 
         public float GetPercentage()

@@ -63,7 +63,7 @@ namespace RPG.Combat
             return projectile != null;
         }
 
-        public void LaunchProjectile(Transform rightHand, Transform leftHand, Health target)
+        public void LaunchProjectile(Transform rightHand, Transform leftHand, Health target, GameObject instigator)
         {
             Projectile projectileInstance = Instantiate(
                 projectile,
@@ -74,7 +74,7 @@ namespace RPG.Combat
                 Quaternion.identity
             );
 
-            projectileInstance.SetTarget(target, WeaponDamage);
+            projectileInstance.SetTarget(target, instigator, WeaponDamage);
         }
     }
 }

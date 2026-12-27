@@ -17,4 +17,4 @@ MonoBehaviour:
   isRightHanded: 0
   projectile: {fileID: 692849679615433177, guid: 768a29f2ca5d1254a8829c79ac5aace9, type: 3}
   <WeaponRange>k__BackingField: 20
-  <WeaponDamage>k__BackingField: 10
+  <WeaponDamage>k__BackingField: 7

@@ -102,6 +102,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4631480503610665165, guid: 66381a1792d3314498b51f48aecfd846, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6338058861292267350}
+    - targetCorrespondingSourceObject: {fileID: 4631480503610665165, guid: 66381a1792d3314498b51f48aecfd846, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -4626487627835545696}
   m_SourcePrefab: {fileID: 100100000, guid: 66381a1792d3314498b51f48aecfd846, type: 3}
 --- !u!4 &2325896796379810468 stripped
 Transform:
@@ -142,5 +145,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8aaf4a531a8ac364181a487cecad0d85, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RPG.Stats.BaseStats
-  startingLevel: 1
+  startingLevel: 5
   characterClass: 0
+  progression: {fileID: 0}
+--- !u!114 &-4626487627835545696
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3050216324608170990}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 148017a0669cc274d9ea4e9dba8df951, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RPG.Resources.Experience
+  experiencePoints: 0
