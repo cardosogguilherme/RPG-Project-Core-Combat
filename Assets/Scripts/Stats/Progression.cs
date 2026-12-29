@@ -8,18 +8,11 @@ namespace RPG.Stats
     {
         [SerializeField] ProgressionCharacterClass[] progressionCharacterClass = null;
 
-        public float GetHealth(CharacterClass characterClass, int level)
+        public float GetStat(Stats stat, CharacterClass characterClass, int level)
         {
-            foreach (var progressionClass in progressionCharacterClass)
-            {
-                if (progressionClass.characterClass == characterClass)
-                {
-                    return progressionClass.stats
-                    .First(current => current.stat == Stats.Health).levels[level - 1];
-                }
-            }
-
-            return 0;
+            return progressionCharacterClass
+                .FirstOrDefault(current => current.characterClass == characterClass)?.stats
+                .FirstOrDefault(current => current.stat == stat).levels[level - 1] ?? 0;
         }
 
 

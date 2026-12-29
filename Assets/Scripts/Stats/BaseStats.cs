@@ -11,12 +11,12 @@ namespace RPG.Stats
 
         public float GetHealth()
         {
-            return progression.GetHealth(characterClass, startingLevel);
+            return progression.GetStat(Stats.Health, characterClass, startingLevel);
         }
 
         public float GetExperienceReward()
         {
-            return 10;
+            return progression.GetStat(Stats.ExperienceReward, characterClass, startingLevel);
         }
     }
 }
