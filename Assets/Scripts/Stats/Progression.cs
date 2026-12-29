@@ -14,7 +14,8 @@ namespace RPG.Stats
             {
                 if (progressionClass.characterClass == characterClass)
                 {
-                    return progressionClass.health[level - 1];
+                    return progressionClass.stats
+                    .First(current => current.stat == Stats.Health).levels[level - 1];
                 }
             }
 
@@ -26,8 +27,14 @@ namespace RPG.Stats
         class ProgressionCharacterClass
         {
             [SerializeField] public CharacterClass characterClass;
-            [SerializeField] public float[] health;
-            [SerializeField] public float[] damage;
+            [SerializeField] public ProgressionStat[] stats;
+        }
+
+        [System.Serializable]
+        class ProgressionStat
+        {
+            public Stats stat;
+            public float[] levels;
         }
     }
 }
