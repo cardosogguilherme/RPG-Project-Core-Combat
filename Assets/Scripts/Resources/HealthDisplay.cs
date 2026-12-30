@@ -5,7 +5,7 @@ namespace RPG.Resources
     using TMPro;
     using UnityEngine;
 
-    public class EnemyHealthDisplay : MonoBehaviour
+    public class HealthDisplay : MonoBehaviour
     {
         Health health;
 
@@ -16,7 +16,7 @@ namespace RPG.Resources
 
         private void Update()
         {
-            GetComponent<TMP_Text>().text = String.Format("{0:0}%", health.GetPercentage());
+            GetComponent<TMP_Text>().text = String.Format("{0:0}%", health.GetPoints());
         }
     }
 }

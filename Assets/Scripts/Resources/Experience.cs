@@ -1,5 +1,6 @@
 using Newtonsoft.Json.Linq;
 using RPG.Saving;
+using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 
 namespace RPG.Resources
@@ -11,6 +12,11 @@ namespace RPG.Resources
         public void GainExperience(float experience)
         {
             experiencePoints += experience;
+        }
+
+        public float GetExperience()
+        {
+            return experiencePoints;
         }
 
         public JToken CaptureAsJToken()

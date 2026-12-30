@@ -20,7 +20,7 @@ namespace RPG.Combat
             health = fighter.GetTarget();
 
             GetComponent<TMP_Text>().text = health != null
-                ? String.Format("{0:0}%", health.GetPercentage())
+                ? String.Format("{0:0}%", health.GetPoints())
                 : "N/A";
         }
     }

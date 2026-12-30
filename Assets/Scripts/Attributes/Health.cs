@@ -58,7 +58,7 @@ namespace RPG.Attributes
             experienceComponent?.GainExperience(experience);
         }
 
-        public float GetPercentage()
+        public float GetPoints()
         {
             return 100 * (healthPoints / GetComponent<BaseStats>().GetHealth());
         }
